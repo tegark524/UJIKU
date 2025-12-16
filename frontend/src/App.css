@@ -1,0 +1,1018 @@
+/* =========================================
+   src/App.css - GLOBAL STYLES & COMPONENTS
+   ========================================= */
+
+/* 1. Reset & Body Utama */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  background-color: #f0f2f5;
+  /* Abu-abu muda ala Google/Facebook */
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  text-align: center;
+  color: #1a73e8;
+  /* Biru Google */
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  color: #444;
+}
+
+/* =========================================
+   2. CONTAINERS (Wadah Halaman)
+   ========================================= */
+
+/* Wadah untuk Halaman BERANDA (Form Upload) - Ramping & Rapi */
+.home-container {
+  max-width: 600px;
+  width: 95%;
+  margin: 40px auto;
+  padding: 40px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Wadah untuk Halaman UJIAN - Luas & Lega */
+.exam-container {
+  max-width: 1200px;
+  /* Lebar maksimal diperbesar */
+  width: 95%;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+/* =========================================
+   3. FORM ELEMENTS (Input, Select, File)
+   ========================================= */
+
+.ujian-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 5px;
+  display: block;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+  box-sizing: border-box;
+  /* Agar padding tidak merusak lebar */
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+
+/* =========================================
+   4. BUTTONS (Tombol)
+   ========================================= */
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #1a73e8;
+  /* Primary Blue */
+  color: white;
+}
+
+button:hover {
+  background-color: #1557b0;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Varian Tombol */
+.btn-secondary {
+  background-color: #6c757d;
+  /* Abu-abu */
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.btn-finish {
+  background-color: #28a745;
+  /* Hijau Sukses */
+}
+
+.btn-finish:hover {
+  background-color: #218838;
+}
+
+/* =========================================
+   5. SWITCH / TOGGLE (Opsi D & E)
+   ========================================= */
+
+.option-settings {
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #f9fafb;
+}
+
+.switches-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.switch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.switch-item.disabled {
+  background-color: #f0f0f0;
+  border-style: dashed;
+  color: #888;
+}
+
+.badge {
+  background: #eee;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* CSS Murni untuk Slider Toggle */
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked+.slider {
+  background-color: #1a73e8;
+}
+
+input:checked+.slider:before {
+  transform: translateX(20px);
+}
+
+/* =========================================
+   6. HALAMAN UJIAN (LAYOUT 2 KOLOM)
+   ========================================= */
+
+.ujian-wrapper {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+  /* Agar sidebar tidak memanjang ke bawah */
+}
+
+/* KOLOM KIRI: Area Soal */
+.soal-main-area {
+  flex: 3;
+  /* Lebar 75% */
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.header-soal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #f0f2f5;
+  padding-bottom: 15px;
+}
+
+.badge-nomor {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.soal-text {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+/* Opsi Pilihan Jawaban */
+.pilihan-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pilihan-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+}
+
+.pilihan-item:hover {
+  border-color: #1a73e8;
+  background-color: #f8faff;
+}
+
+.pilihan-item.selected {
+  border-color: #1a73e8;
+  background-color: #e8f0fe;
+  font-weight: 600;
+}
+
+.huruf-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.pilihan-item.selected .huruf-badge {
+  background-color: #1a73e8;
+  color: white;
+}
+
+.navigasi-tombol {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.navigasi-tombol button {
+  width: auto;
+  /* Tombol menyesuaikan isi teks */
+  padding: 12px 24px;
+}
+
+/* KOLOM KANAN: Sidebar Navigasi */
+.sidebar-navigasi {
+  flex: 1;
+  /* Lebar 25% */
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 20px;
+  /* Menempel saat discroll */
+}
+
+.sidebar-navigasi h4 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.grid-nomor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.kotak-nomor {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+}
+
+.kotak-nomor:hover {
+  background-color: #f0f0f0;
+}
+
+.kotak-nomor.terjawab {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.kotak-nomor.aktif {
+  border: 2px solid #1a73e8;
+  color: #1a73e8;
+  background-color: white;
+}
+
+.kotak-nomor.terjawab.aktif {
+  background-color: #218838;
+  border: 3px solid #0056b3;
+  color: white;
+}
+
+.legenda {
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.terjawab {
+  background: #28a745;
+}
+
+.dot.aktif {
+  border: 2px solid #1a73e8;
+}
+
+.dot.kosong {
+  border: 1px solid #ccc;
+}
+
+/* =========================================
+   7. HALAMAN HASIL (RESULT)
+   ========================================= */
+
+.hasil-container {
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.skor-box {
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(135deg, #1a73e8, #4285f4);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+  box-shadow: 0 10px 20px rgba(26, 115, 232, 0.3);
+}
+
+.skor-angka {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.skor-label {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.detail-jawaban {
+  margin-top: 40px;
+  text-align: left;
+}
+
+.review-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
+.review-item strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.review-item.benar {
+  background-color: #f6ffed;
+  border-left: 4px solid #52c41a;
+}
+
+.review-item.salah {
+  background-color: #fff1f0;
+  border-left: 4px solid #f5222d;
+}
+
+/* Status Messages (Error/Loading) */
+.status-message {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background-color: #e6f7ff;
+  color: #0050b3;
+  text-align: center;
+  border: 1px solid #91d5ff;
+}
+
+.status-message.loading {
+  background-color: #fffbe6;
+  color: #876800;
+  border-color: #ffe58f;
+}
+
+/* =========================================
+   8. RESPONSIVE (Tampilan HP)
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  /* Di HP, kolom soal & sidebar ditumpuk */
+  .ujian-wrapper {
+    flex-direction: column-reverse;
+    /* Sidebar pindah ke bawah (atau column biasa untuk atas) */
+  }
+
+  .sidebar-navigasi {
+    width: 100%;
+    position: relative;
+    top: 0;
+    box-sizing: border-box;
+  }
+
+  .soal-main-area {
+    padding: 20px;
+  }
+
+  .home-container {
+    padding: 20px;
+    width: 90%;
+  }
+
+  .skor-angka {
+    font-size: 40px;
+  }
+
+  .skor-box {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* --- CSS UNTUK HALAMAN HASIL / REVIEW --- */
+.hasil-page {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.judul-hasil {
+  text-align: center;
+  color: #1a73e8;
+  margin-bottom: 30px;
+}
+
+/* Kartu Skor Ringkasan */
+.skor-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+  padding: 20px;
+  background: #f8faff;
+  border-radius: 12px;
+  border: 1px solid #e0e6ed;
+}
+
+.skor-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3);
+}
+
+.skor-circle .angka {
+  font-size: 42px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.skor-circle .label {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+.skor-info p {
+  margin: 8px 0;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Item Pembahasan */
+.list-pembahasan {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.pembahasan-item {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fff;
+  position: relative;
+}
+
+.pembahasan-item.item-benar {
+  border-left: 5px solid #28a745;
+  background-color: #f6fff7;
+}
+
+.pembahasan-item.item-salah {
+  border-left: 5px solid #dc3545;
+  background-color: #fff8f8;
+}
+
+.nomor-badge {
+  background: #eee;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.soal-text-review {
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.review-options {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.jawaban-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.badge-jwb {
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+}
+
+.bg-green {
+  background-color: #28a745;
+}
+
+.bg-red {
+  background-color: #dc3545;
+}
+
+.kunci-text {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.btn-restart {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 40px auto 0;
+  padding: 15px;
+  font-size: 16px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-restart:hover {
+  background-color: #1557b0;
+}
+
+/* --- BUTTONS ACTION HASIL --- */
+.action-buttons-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.btn-action {
+  padding: 15px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 300px;
+}
+
+.btn-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Tombol Retry (Oranye/Kuning Gelap biar beda) */
+.btn-retry {
+  background-color: #f39c12;
+  color: white;
+}
+
+.btn-retry:hover {
+  background-color: #d68910;
+}
+
+/* Tombol Home (Biru Standar) */
+.btn-home {
+  background-color: #1a73e8;
+  color: white;
+}
+
+.btn-home:hover {
+  background-color: #1557b0;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 600px) {
+  .action-buttons-container {
+    flex-direction: column;
+  }
+
+  .btn-action {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* --- CSS UNTUK HASIL UJIAN (SPLIT VIEW) --- */
+
+.hasil-page-wide {
+  background: transparent;
+  /* Agar menyatu dengan bg halaman */
+  padding: 0;
+  box-shadow: none;
+  max-width: 1200px;
+  /* Pastikan lebar maksimal */
+}
+
+.hasil-split-wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  /* Penting agar sidebar tidak melar ke bawah */
+}
+
+/* --- KOLOM KIRI (SCORE) --- */
+.hasil-kiri-score {
+  flex: 1;
+  /* Lebar 1 bagian (sekitar 30%) */
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 20px;
+  /* Efek Sticky: Tetap terlihat saat scroll soal */
+  text-align: center;
+}
+
+.skor-card-compact {
+  margin-bottom: 30px;
+}
+
+.skor-circle-large {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a73e8, #0d47a1);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 20px rgba(26, 115, 232, 0.4);
+}
+
+.skor-circle-large .angka {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.skor-circle-large .label {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+.skor-stats {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-val {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.stat-item.benar .stat-val {
+  color: #28a745;
+}
+
+.stat-item.salah .stat-val {
+  color: #dc3545;
+}
+
+.action-buttons-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.action-buttons-vertical .btn-action {
+  width: 100%;
+  max-width: none;
+}
+
+/* --- KOLOM KANAN (REVIEW) --- */
+.hasil-kanan-review {
+  flex: 2.5;
+  /* Lebar 2.5 bagian (sekitar 70%) */
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.review-title {
+  margin-top: 0;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f2f5;
+  color: #333;
+}
+
+.pembahasan-item {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.pembahasan-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.pembahasan-item.item-benar {
+  border-left: 5px solid #28a745;
+  background-color: #f9fff9;
+}
+
+.pembahasan-item.item-salah {
+  border-left: 5px solid #dc3545;
+  background-color: #fffbfb;
+}
+
+.pembahasan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.status-badge {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.status-ok {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-err {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.review-grid {
+  display: flex;
+  gap: 20px;
+  margin: 15px 0;
+}
+
+.review-box {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #777;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.ans-value {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.text-green {
+  color: #28a745;
+}
+
+.text-red {
+  color: #dc3545;
+}
+
+.kunci-text-box {
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 10px;
+  border: 1px solid #ffeeba;
+}
+
+/* RESPONSIVE (HP) */
+@media (max-width: 850px) {
+  .hasil-split-wrapper {
+    flex-direction: column;
+  }
+
+  .hasil-kiri-score {
+    width: 100%;
+    position: relative;
+    top: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .hasil-kanan-review {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
